@@ -1,16 +1,24 @@
 # Tavern Lens — DoraHacks Submission Package (Gnome Tavern)
 
-**Status: READY TO SUBMIT — do NOT submit yet.** This package has everything
-the DoraHacks form needs. The demo video still has to be uploaded to a public
-link (YouTube unlisted or X) from the owner's browser/account — that is the
-only remaining step before submitting.
+**Status: READY TO SUBMIT.** Demo video is live on X (link below). The only
+remaining step is submitting on DoraHacks from the owner's browser/account.
+
+**Demo video (X):** https://x.com/0xFaysalAI/status/2131038630013775880
+(posted by the user 2026-12-10, 62 s Tavern Lens demo, @0xFaysalAI).
+Note: the X post could not be independently verified by text fetch —
+x.com is blocked for text fetching in this environment — the link is taken
+as given by the user, who posted it himself. Re-check the link opens before
+submitting.
 
 ## Hackathon
 
 - **Event:** Gnome Tavern (Gno.land) — https://dorahacks.io/hackathon/gnome-tavern/detail
-- **Deadline:** 18 Dec 2026, 01:00 UTC
+- **Deadline:** 18 Dec 2026, 01:00 UTC (re-verified 2026-12-10 via
+  devgrantsdaily, competehub and the cellar_cask realm page — all agree;
+  the DoraHacks page itself returns HTTP 405 to text fetch, as before)
 - **Prizes (upfront):** $10,000 total — 1st $2,000, 2nd $1,000, 14× $500 Builder Awards, paid in GNOT. ($30,000 retention is conditional — do not count on it.)
 - **Judging:** Technical 40%, user appeal 20%, creativity 20%, docs/demo 20%
+- **Timeline:** submissions close 18 Dec 2026 01:00 UTC; judging 18–21 Dec; winners + KYC 21 Dec; payout 23–24 Dec
 - **Submission:** working dApp/realm/tool/demo on Gno.land testnet + public repo + README + demo video
 
 ## What to enter on the DoraHacks form
@@ -21,8 +29,8 @@ only remaining step before submitting.
 | One-line pitch | A community due-diligence board for Gno.land realms — register a realm, review it 1–5, see what the tavern thinks before you trust it with your GNOT. |
 | GitHub repo | https://github.com/ajfaysal/tavern-lens |
 | Live realm (Onyx testnet) | https://onyx.testnets.gno.land/r/g1xkyxhq9z9mv3f2wsrkjqavmlz2cvm3dth3xf6r/tavernlens |
-| Demo video | **TODO — upload `demo-video.mp4` (62 s) to YouTube (unlisted) or X, paste the link here** |
-| Team | MD Faysal Howlader — @0xFaysalAI — ajfaysal21@gmail.com |
+| Demo video | https://x.com/0xFaysalAI/status/2131038630013775880 |
+| Team | DevFaysal — GitHub: ajfaysal, X: @0xFaysalAI, ajfaysal21@gmail.com |
 | Chain / testnet | Gno.land Onyx (`onyx-1`) |
 
 ## Project summary (for the description field)
@@ -66,15 +74,16 @@ no floating point is needed, and invalid input never panics.
 
 ## Remaining steps before submitting
 
-1. **Upload the demo video** — `demo-video.mp4` (62 s, 1920×1080, 6.7 MB) to
-   YouTube as **unlisted** (or post to X from @0xFaysalAI). Copy the link into
-   the table above.
+1. **Re-check the demo video link opens** — https://x.com/0xFaysalAI/status/2131038630013775880 — before submitting.
 2. **Re-verify the DoraHacks rules in a real browser** before submitting:
    open https://dorahacks.io/hackathon/gnome-tavern/detail and confirm the
    deadline, prize split, and submission fields have not changed. (A text
-   fetch of that page returned HTTP 405 on 2026-12-10; rules were verified
-   against three independent aggregators instead — all agreed.)
-3. **Submit on DoraHacks** from the owner's browser/account.
+   fetch of that page returned HTTP 405 on 2026-12-10, as before; rules were
+   re-verified against devgrantsdaily, competehub and the cellar_cask realm
+   page instead — all agreed: 18 Dec 2026 01:00 UTC, $10,000 upfront,
+   1st $2,000 / 2nd $1,000 / 14× $500, judging 40/20/20/20.)
+3. **Submit on DoraHacks** from the owner's browser/account, using the
+   field values in the table above.
 4. **If it wins:** KYC paperwork 21–22 Dec 2026, payout 23–24 Dec in GNOT.
    No KYC is needed to submit.
 
