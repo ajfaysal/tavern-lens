@@ -164,7 +164,7 @@ gnokey maketx call --pkgpath "${registry?.realmPath || "gno.land/r/<your-address
 
         <footer className="mt-10 text-xs text-amber-100/50">
           Realm: TavernLens ·
-          Author: MD Faysal Howlader (@0xFaysalAI) · GitHub: github.com/ajfaysal · Data: Gno.land Onyx
+          Author: MD Faysal Howlader · GitHub: github.com/ajfaysal · X: @0xFaysalAI · Data: Gno.land Onyx
           testnet, live — never invented.
         </footer>
       </div>

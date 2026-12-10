@@ -29,8 +29,8 @@ def title_card():
     centered(d, 510, "A due-diligence board for Gno.land realms", font(SANS, 46), CREAM)
     centered(d, 620, "Register a realm. Review it 1-5. See what the tavern thinks.", font(SANS, 34), MUTED)
     d.rectangle([760, 720, 1160, 724], fill=AMBER)
-    centered(d, 770, "Gnome Tavern Hackathon  ·  Gno.land", font(SANS, 32), MUTED)
-    centered(d, 830, "Board shown from a local devnet - testnet deployment in progress", font(SANS, 28), (160, 140, 100))
+    centered(d, 770, "Gno.land  ·  Onyx testnet", font(SANS, 32), MUTED)
+    centered(d, 830, "Board live on the Onyx testnet", font(SANS, 28), (160, 140, 100))
     img.save(f"{OUT}/title.png")
 
 def end_card():
@@ -38,12 +38,12 @@ def end_card():
     d = ImageDraw.Draw(img)
     d.rectangle([760, 250, 1160, 256], fill=AMBER)
     centered(d, 290, "TAVERN LENS", font(SANS_B, 96), AMBER)
-    centered(d, 430, "Built for the Gnome Tavern Hackathon", font(SANS, 40), CREAM)
+    centered(d, 430, "A community board for Gno.land realms", font(SANS, 40), CREAM)
     lines = [
-        ("Repo (to be created):  github.com/ajfaysal/tavern-lens", 560),
+        ("Repo:  github.com/ajfaysal/tavern-lens", 560),
         ("Realm:  gno.land/r/g1xkyxhq9z9mv3f2wsrkjqavmlz2cvm3dth3xf6r/tavernlens", 640),
-        ("Testnet: Onyx (onyx-1)  ·  Demo: local devnet + live testnet lookup", 720),
-        ("Author: MD Faysal Howlader (@0xFaysalAI)", 800),
+        ("Testnet: Onyx (onyx-1)  ·  Board live on chain", 720),
+        ("Author: MD Faysal Howlader (github.com/ajfaysal)", 800),
     ]
     for text, y in lines:
         centered(d, y, text, font(SANS, 32), MUTED)
@@ -75,20 +75,20 @@ def test_card():
 def tx_card():
     lines = [
         ("$ gnokey maketx call --pkgpath \"gno.land/r/g1xkyxhq9z9mv3f2wsrkjqavmlz2cvm3dth3xf6r/tavernlens\"", AMBER),
-        ("    --func ReviewRealm --args \"1\" --args \"5\" --args \"Simple and works.\"", AMBER),
-        ("    --gas-fee 10000000ugnot --gas-wanted 10000000 --chainid dev", AMBER),
-        ("    --remote 127.0.0.1:26657 --broadcast tavern", AMBER),
+        ("    --func ReviewRealm --args \"1\" --args \"5\" --args \"First review on the live board.\"", AMBER),
+        ("    --gas-fee 1000000ugnot --gas-wanted 10000000 --chainid onyx-1", AMBER),
+        ("    --remote 127.0.0.1:26658 --broadcast tavernlens", AMBER),
         ("", CREAM),
-        ("(0 int)   <- 0 = updated an earlier review by the same address", CREAM),
+        ("(1 int)   <- 1 = new review recorded", CREAM),
         ("OK!", GREEN),
-        ("GAS USED:    2469733", CREAM),
-        ("HEIGHT:      15", CREAM),
-        ("TOTAL TX COST:  10001500ugnot", CREAM),
-        ("TX HASH:     FL54vVFSwqreyspP6oxtt5jX/jcmy3gzmnOJXprkr1A=", CREAM),
+        ("GAS USED:    2322398", CREAM),
+        ("HEIGHT:      1758515", CREAM),
+        ("TOTAL TX COST:  1107900ugnot", CREAM),
+        ("TX HASH:     vmqxUxG588+puhYI9UU03c/Hbd/eC9Pzrx4bPsnalVo=", CREAM),
         ("", CREAM),
-        ("Register + review on the local devnet - the board updates.", MUTED),
+        ("Register + review on the live Onyx testnet - the board updates.", MUTED),
     ]
-    terminal_card(f"{OUT}/tx.png", lines, "local devnet  —  gnokey transaction")
+    terminal_card(f"{OUT}/tx.png", lines, "Onyx testnet  —  gnokey transaction")
 
 if __name__ == "__main__":
     title_card()
