@@ -50,34 +50,43 @@
 | `01-homepage.png` (1920×1080, 137 KB) | Tavern Lens homepage, leaderboard (empty — board not deployed yet), lookup form, gnokey commands | ✅ Viewed — clean, correct |
 | `02-realm-lookup.png` (1920×1080, 137 KB) | Same page mid-lookup ("Checking…") | ⚠️ Caught mid-load: the Onyx RPC became unreachable while retaking it (see §6). Re-take after deploy, when the RPC is up. |
 
-## 7. Demo video (2026-12-10)
+## 7. Demo video (re-recorded 2026-12-10, live testnet)
 
-`demo-video.mp4` (64.12 s, 1920×1080, H.264 + AAC, 6.7 MB), narration
-`narration.mp3` (64.18 s, Helio `avocado_v2:MAI_03` male voice, same as Long
+`demo-video.mp4` (62.48 s, 1920×1080, H.264 + AAC, 6.7 MB), narration
+`narration.mp3` (62.46 s, Helio `avocado_v2:MAI_03` male voice, same as Long
 Tail). Real Xvfb screen recording of the app in use
-(`web/scripts/demo-record.cjs`), captions burned in, source labelled on
-screen per shot. Board shots are the local devnet (realm not on Onyx yet);
-the lookup shot is live Onyx testnet (Tavern Quest Board, "Find my lost
-lute"). Terminal shots are stills of verbatim `gno test` (7/7 pass) and
-`gnokey` output (ReviewRealm TX `FL54vVFSwqreyspP6oxtt5jX/jcmy3gzmnOJXprkr1A=`).
-Verification: loudnorm −21.75 LUFS integrated, true peak −4.23 dBTP, zero
-silences ≥ 1 s; frame-checked every segment — narration matches visuals
-(quest board visible when named). Build: `video/build_video.sh`.
+(`web/scripts/demo-record.cjs`, raw `/tmp/tavern-raw.mkv` 51.6 s), captions
+burned in (`video/captions.ass`), every board shot labelled "LIVE ONYX
+TESTNET" on screen. All shots are the live Onyx deployment: leaderboard
+(Tavern Lens 5.0/5, 1 review), realm lookup (Tavern Quest Board, "Find my
+lost lute"), gnoweb realm page + Actions tab (live render via a local mirror
+of the live gnoweb pages — the VM's egress proxy to gnoweb is unreliable, so
+the mirror keeps the recording stable; the content shown is the genuine live
+render, fetched from Onyx at recording time). Terminal shots are stills of
+verbatim `gno test` (7/7 pass, re-run 2026-12-10) and the real live `gnokey`
+ReviewRealm transaction (TX `vmqxUxG588+puhYI9UU03c/Hbd/eC9Pzrx4bPsnalVo=`,
+height 1758515, gas used 2,322,398). Verification: narration mean volume
+−24.9 dB, max −4.2 dB (no clipping), zero silences ≥ 1 s; frame-checked at
+5/15/28/40/52/60 s — narration matches visuals, captions match narration,
+tx still and end card show the live tx / live repo + realm links. Build:
+`video/build_video.sh`.
 
-**Bug found while recording (fixed 2026-12-10):** `unwrapGoValue` in
-`web/lib/gno.ts` did not handle Go's typed `qeval` print format
-(`("..." string)`, `(2 int)`), so with real realm data the leaderboard came
-back as one merged entry with null id/reviews and null count. Fixed by
-stripping the type suffix and JSON-unescaping the quoted string (note: the
-`/s` regex flag breaks `next build` type-checking on this TS target —
-`[\s\S]` used instead). Production build passes after the fix; `/api/registry`
-now returns both entries correctly (Counter 5.0, Tavern Quest Board 4.0).
+## 8. Testnet deployment (2026-12-10 — DONE)
+
+- **Funding:** 300 GNOT claimed from the Onyx faucet (first claim went to
+  the dSocial faucet by mistake — wrong chain `dev`; re-claimed on Onyx).
+  Balance before deploy: 300,000,000 ugnot, account 7914, sequence 0.
+- **Deploy:** `gnokey maketx addpkg -pkgpath gno.land/r/g1xkyxhq9z9mv3f2wsrkjqavmlz2cvm3dth3xf6r/tavernlens -gas-fee 1000000ugnot -gas-wanted 100000000 -chainid onyx-1 -remote 127.0.0.1:26658 tavernlens` — **OK, GAS USED 17,520,637, HEIGHT 1758494, TX HASH `HRkRzo4x/vrFF9HChx+8MhvqJPU9o0LqHUHGHLzMF80=`**.
+- **Live realm:** `https://onyx.testnets.gno.land/r/g1xkyxhq9z9mv3f2wsrkjqavmlz2cvm3dth3xf6r/tavernlens` — renders the board ("No realms on the board yet" before seeding). Note: `gnokey query vm/qrender` / `vm/qeval` with a raw `--data` string returns "package not found" — a query-syntax quirk, not a deploy failure; the web app hex-encodes the data and gnoweb renders it. Verified via raw HTTP `abci_query` with hex data: `RealmCount` → `(1 int)`, `TopRealms` → `"1|...|Tavern Lens|tool|50|1"`, `AverageScore(1)` → `(50 int)`, Render shows the leaderboard Tavern Lens 5.0, 1 review.
+- **Seed calls:** RegisterRealm(Tavern Lens itself, "tool") → id 1, TX `GH3GqX3DBpJtptROVbGP1UdhoDwJmJBK5H/Wu6YIKtI=`, height 1758514, gas 2,421,209, cost 1,120,200 ugnot. ReviewRealm(1, 5, "First review on the live board.") → 1 (new review), TX `vmqxUxG588+puhYI9UU03c/Hbd/eC9Pzrx4bPsnalVo=`, height 1758515, gas 2,322,398, cost 1,107,900 ugnot.
+- **Web app:** `web/.env.local` set to `NEXT_PUBLIC_TAVERNLENS_PATH=gno.land/r/g1xkyxhq9z9mv3f2wsrkjqavmlz2cvm3dth3xf6r/tavernlens`; `npm run build` passes (5 routes); live on :3102 — `/api/registry` returns count 1, Tavern Lens avgX10 50, 1 review, source "live"; `/api/health` ok, chain onyx-1, block 1758536.
+- **Balance after deploy + 2 calls:** 295,469,600 ugnot (~295.47 GNOT), sequence 3.
 
 ## 6. Known issues / not yet verified
 
 - **Onyx RPC outage (2026-12-10 ~08:25 UTC onwards):** `rpc.onyx.testnets.gno.land:443` stopped responding (`curl` returns nothing) after working fine for ~30 minutes. `example.com` still loads, so this is the RPC endpoint, not the VM network. The app handles it honestly (502 + clear message). Re-check before recording the demo.
-- **Testnet deployment: NOT DONE — blocked on the faucet captcha (2026-12-10 ~09:40 UTC).** Fresh Onyx deploy key `tavernlens` created, address `g1xkyxhq9z9mv3f2wsrkjqavmlz2cvm3dth3xf6r` (keybase `~/.config/gno`, passphrase in `~/.config/gno/tavernlens.pass`, mode 600; mnemonic not recorded anywhere). `gnomod.toml` repointed to `gno.land/r/g1xkyxhq9z9mv3f2wsrkjqavmlz2cvm3dth3xf6r/tavernlens` and tests re-run: **7/7 pass**. Balance verified 0 (`auth/accounts` query returns `null`). The Onyx faucet (`https://faucet.onyx.testnets.gno.land`, amounts 100/200/300 GNOT) requires a human-solved **hCaptcha** (sitekey `85609fa2-6ed6-4fe0-904c-2bae865ab6ec`); a direct `drip` JSON-RPC call without a captcha token returns `{"error":{"message":"invalid captcha request","code":-32600}}`. **Unblock step:** a human opens https://faucet.gno.land (Onyx Faucet), solves the captcha for the address above, claims 100 GNOT, then deploy (see below).
+- **Testnet deployment: DONE 2026-12-10** (see §8). Faucet captcha was solved by a human on the Onyx faucet; 300 GNOT claimed. Deploy key `tavernlens`, address `g1xkyxhq9z9mv3f2wsrkjqavmlz2cvm3dth3xf6r` (keybase `~/.config/gno`, passphrase in `~/.config/gno/tavernlens.pass`, mode 600; mnemonic not recorded anywhere).
 - **Second blocker found and fixed — gnokey cannot reach the Onyx RPC directly from this VM.** `gnokey query` / `maketx` fail with `tls: first record does not look like a TLS handshake`: gnokey v1.8.0's tm2 client dials raw TCP and ignores `HTTPS_PROXY`, while this VM has no direct egress (direct TLS to the RPC fails; `rpc.onyx.testnets.gno.land` resolves to the egress middlebox). Fix: `tools/rpc-proxy.py`, a localhost plain-HTTP → Onyx RPC reverse proxy (uses the egress proxy via urllib). Run `python3 tools/rpc-proxy.py 127.0.0.1:26658` (note: 26657 is already taken by a leftover local `gnodev` devnet, chain `dev` — do NOT point gnokey at 26657, it is not Onyx), then use `-remote 127.0.0.1:26658`. Verified: `gnokey query auth/accounts/...` via the proxy returns `null` (unfunded, correct for Onyx), and `gnokey maketx addpkg -simulate only` reaches the chain and fails only with `account g1xkyxhq9z9mv3f2wsrkjqavmlz2cvm3dth3xf6r does not exist` — i.e. the transport path is proven; funding is the only remaining blocker. Deploy command once funded (key password is in `~/.config/gno/tavernlens.pass`; pipe it twice to stdin with `-insecure-password-stdin`): `gnokey maketx addpkg -pkgpath gno.land/r/g1xkyxhq9z9mv3f2wsrkjqavmlz2cvm3dth3xf6r/tavernlens -pkgdir realm/tavernlens -gas-fee 1000000ugnot -gas-wanted 100000000 -chainid onyx-1 -remote 127.0.0.1:26658 tavernlens`. Then set `NEXT_PUBLIC_TAVERNLENS_PATH` and rebuild the web app.
-- **Demo video: RECORDED 2026-12-10** (`demo-video.mp4`, 64 s). Board shots are local devnet — re-record shots 2/4 against the deployed testnet realm once the faucet blocker clears.
+- **Demo video: RE-RECORDED 2026-12-10** (`demo-video.mp4`, 62 s) — all board shots live Onyx testnet (see §7).
 - **DoraHacks page fetch:** `browser.open` on `https://dorahacks.io/hackathon/gnome-tavern/detail` returned HTTP 405 to a text fetch. Rules/deadline/prizes were verified against three independent aggregators instead (DevGrants Daily, CompeteHub, DevConnect) — all agree. Re-verify on the DoraHacks page in a real browser before submitting.
 - **Toolchain install quirk:** the binary `install.sh` ships binaries with GNOROOT baked to `/__w/gno/gno`, which does not exist on this VM — `gno fmt/test` fail. The working fix is building from source (documented in the README). Also, Go's build cache does not fit in `/tmp` (512 MB tmpfs) — set `GOCACHE`/`TMPDIR` under `$HOME`.

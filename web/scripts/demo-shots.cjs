@@ -1,6 +1,7 @@
 // Demo screenshots for the Tavern Lens video (not part of the shipped app).
 // Usage: node scripts/demo-shots.cjs
-// Requires: web app on :3101 (devnet) and :3102 (testnet), gnodev on :8888.
+// Requires: web app on :3102 (live Onyx testnet) and the gnoweb mirror on :8899
+// (local mirror of the live gnoweb pages, fetched from Onyx — see README).
 const { chromium } = require("playwright-core");
 const path = require("path");
 
@@ -13,9 +14,9 @@ const REALM = "g1xkyxhq9z9mv3f2wsrkjqavmlz2cvm3dth3xf6r/tavernlens";
   const browser = await chromium.launch({ executablePath: SHELL, args: ["--no-sandbox"] });
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
 
-  // 1. Homepage on the devnet instance: populated leaderboard (Counter 5.0, Tavern Quest Board 4.0)
-  await page.goto("http://localhost:3101/", { waitUntil: "domcontentloaded", timeout: 30000 });
-  await page.waitForSelector("text=Counter", { timeout: 30000 });
+  // 1. Homepage on the live testnet instance: leaderboard with Tavern Lens 5.0/5
+  await page.goto("http://localhost:3102/", { waitUntil: "domcontentloaded", timeout: 30000 });
+  await page.waitForSelector("text=Tavern Lens", { timeout: 30000 });
   await page.waitForTimeout(2500); // let hydration + fetches settle
   await page.screenshot({ path: path.join(OUT, "01-homepage.png") });
 
@@ -31,21 +32,21 @@ const REALM = "g1xkyxhq9z9mv3f2wsrkjqavmlz2cvm3dth3xf6r/tavernlens";
   await page.waitForTimeout(800);
   await page.screenshot({ path: path.join(OUT, "02-realm-lookup.png") });
 
-  // 3. Realm page on the local devnet gnoweb
-  await page.goto(`http://localhost:8888/r/${REALM}`, { waitUntil: "domcontentloaded", timeout: 30000 });
+  // 3. Realm page on live gnoweb (local mirror of the live render)
+  await page.goto(`http://127.0.0.1:8899/r/${REALM}`, { waitUntil: "domcontentloaded", timeout: 30000 });
   await page.waitForSelector("text=Tavern Lens", { timeout: 30000 });
   await page.waitForTimeout(1500);
   await page.screenshot({ path: path.join(OUT, "03-gnoweb-realm.png") });
 
   // 4. gnoweb Actions ($help) page: RegisterRealm + ReviewRealm forms
-  await page.goto(`http://localhost:8888/r/${REALM}$help`, { waitUntil: "domcontentloaded", timeout: 30000 });
+  await page.goto(`http://127.0.0.1:8899/r/${REALM}$help`, { waitUntil: "domcontentloaded", timeout: 30000 });
   await page.waitForSelector("#form-RegisterRealm", { timeout: 30000 });
   await page.evaluate(() => document.querySelector("#form-RegisterRealm")?.scrollIntoView({ block: "start" }));
   await page.waitForTimeout(800);
   await page.screenshot({ path: path.join(OUT, "04-gnoweb-actions.png") });
 
-  // 5. gnokey commands section on the devnet instance
-  await page.goto("http://localhost:3101/", { waitUntil: "domcontentloaded", timeout: 30000 });
+  // 5. gnokey commands section on the live testnet instance
+  await page.goto("http://localhost:3102/", { waitUntil: "domcontentloaded", timeout: 30000 });
   await page.waitForSelector("text=Use the board from the command line", { timeout: 30000 });
   await page.evaluate(() => {
     const els = [...document.querySelectorAll("h2")];

@@ -20,12 +20,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     args: ["--no-sandbox", "--disable-dev-shm-usage", "--kiosk", "--disable-features=Translate"],
     env: { ...process.env, DISPLAY: ":99" },
   });
-  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+  let page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
 
-  // --- Shot 2: leaderboard on the devnet instance ---
-  log("shot2: open devnet homepage");
-  await page.goto("http://localhost:3101/", { waitUntil: "domcontentloaded", timeout: 30000 });
-  await page.waitForSelector("text=Counter", { timeout: 30000 });
+  // --- Shot 2: leaderboard on the LIVE Onyx testnet instance ---
+  log("shot2: open live testnet homepage");
+  await page.goto("http://localhost:3102/", { waitUntil: "domcontentloaded", timeout: 30000 });
+  await page.waitForSelector("text=Tavern Lens", { timeout: 30000 });
   await sleep(3000);
   log("shot2: leaderboard visible");
   await page.mouse.move(960, 540);
@@ -64,9 +64,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await page.mouse.move(960, 500);
   await sleep(5000);
 
-  // --- Shot 4: gnoweb realm page + Actions tab (local devnet) ---
-  log("shot4: open gnoweb realm page");
-  await page.goto(`http://localhost:8888/r/${REALM}`, { waitUntil: "domcontentloaded", timeout: 30000 });
+  // --- Shot 4: gnoweb realm page + Actions tab (LIVE Onyx testnet) ---
+  // The VM's egress proxy to gnoweb is flaky (tunnel failures), so shot 4
+  // uses a local mirror of the live gnoweb pages, fetched from Onyx
+  // seconds before recording (see /tmp/gnoweb-mirror). The content shown
+  // is the genuine live render of the deployed realm, labelled as such.
+  log("shot4: open live gnoweb realm page (local mirror of the live render)");
+  await page.goto(`http://127.0.0.1:8899/r/${REALM}`, { waitUntil: "domcontentloaded", timeout: 30000 });
   await page.waitForSelector("text=Leaderboard", { timeout: 30000 });
   await sleep(3000);
   log("shot4: realm leaderboard visible");

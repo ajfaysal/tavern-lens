@@ -8,7 +8,7 @@ V=libx264
 FPS=25
 
 # freeze frame for the tail of shot 2 (leaderboard hold)
-ffmpeg -hide_banner -loglevel error -y -ss 19.5 -i $RAW -frames:v 1 freeze2.png
+ffmpeg -hide_banner -loglevel error -y -ss 15 -i $RAW -frames:v 1 freeze2.png
 
 zoompan() { # $1=png $2=dur $3=out
   ffmpeg -hide_banner -loglevel error -y -loop 1 -framerate $FPS -i "$1" \
@@ -24,14 +24,14 @@ rawclip() { # $1=start $2=dur $3=tpad $4=out
 }
 
 zoompan title.png 9.63  seg1.mp4
-rawclip  9.5  10.70 0     seg2a.mp4
-zoompan  freeze2.png 4.93 seg2b.mp4
-rawclip  23.0 6.40  1.31  seg3a.mp4
-rawclip  29.5 4.40  0.35  seg3b.mp4
-rawclip  41.5  11.48 0.35  seg4.mp4
+rawclip  8.0  8.00  0     seg2a.mp4
+zoompan  freeze2.png 4.63 seg2b.mp4
+rawclip  19.0 7.36  0.35  seg3a.mp4
+rawclip  26.4 4.40  0.35  seg3b.mp4
+rawclip  33.5 11.48 0.35  seg4.mp4
 zoompan  test.png 3.50  seg5a.mp4
-zoompan  tx.png   6.45  seg5b.mp4
-zoompan  end.png  4.68  seg6.mp4
+zoompan  tx.png   6.89  seg5b.mp4
+zoompan  end.png  5.52  seg6.mp4
 
 printf "file 'seg1.mp4'\nfile 'seg2a.mp4'\nfile 'seg2b.mp4'\nfile 'seg3a.mp4'\nfile 'seg3b.mp4'\nfile 'seg4.mp4'\nfile 'seg5a.mp4'\nfile 'seg5b.mp4'\nfile 'seg6.mp4'\n" > vlist.txt
 ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i vlist.txt -c copy video-only.mp4
@@ -51,9 +51,7 @@ cp narration-full.mp3 ../narration.mp3
 # final: captions + source labels burned in, H.264 + AAC
 ffmpeg -hide_banner -loglevel error -y -i video-only.mp4 -i narration-full.mp3 \
   -vf "ass=captions.ass,\
-drawtext=text='LOCAL DEVNET':fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:fontsize=28:fontcolor=0xF5B041:borderw=2:bordercolor=black:box=1:boxcolor=0x80000000:boxborderw=12:x=w-tw-30:y=110:enable='between(t,9.63,25.26)+between(t,49.55,59.50)',\
-drawtext=text='LOCAL DEVNET':fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:fontsize=28:fontcolor=0xF5B041:borderw=2:bordercolor=black:box=1:boxcolor=0x80000000:boxborderw=12:x=w-tw-30:y=170:enable='between(t,37.72,49.55)',\
-drawtext=text='LIVE ONYX TESTNET':fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:fontsize=28:fontcolor=0xF5B041:borderw=2:bordercolor=black:box=1:boxcolor=0x80000000:boxborderw=12:x=w-tw-30:y=110:enable='between(t,25.26,37.72)'" \
+drawtext=text='LIVE ONYX TESTNET':fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:fontsize=28:fontcolor=0xF5B041:borderw=2:bordercolor=black:box=1:boxcolor=0x80000000:boxborderw=12:x=w-tw-30:y=110:enable='between(t,9.63,46.20)'" \
   -c:v $V -preset medium -crf 20 -pix_fmt yuv420p -r $FPS \
   -c:a aac -b:a 128k -ar 44100 -ac 2 -movflags +faststart -shortest ../demo-video.mp4
 

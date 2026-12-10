@@ -21,9 +21,9 @@ so you can see what the tavern thinks before you trust a realm with your GNOT.
 |---|---|
 | Gno realm + tests | ✅ Done, 7/7 tests pass, `gno lint` clean, verified end-to-end on a local devnet (register + review transactions, Render page updated) |
 | Web app | ✅ Done, production build passes, 5 routes; health + lookup verified live against the Onyx testnet (see `docs/TEST_RESULTS.md`) |
-| Screenshots | ✅ 5 real screenshots in `public/screenshots/` (re-taken 2026-12-10: populated leaderboard, live testnet lookup, gnoweb realm + Actions pages) |
-| Demo video | ✅ Recorded 2026-12-10 — `demo-video.mp4` (64 s, 1920×1080, H.264 + AAC, Helio male voice) + `narration.mp3`. Board shots are local devnet, lookup is live Onyx testnet — labelled on screen. See `DEMO_SCRIPT.md`. |
-| Testnet deployment | ⏳ **Not deployed yet** — needs a funded Onyx testnet key (faucet) + ~35–50 GNOT; see "Deploy to testnet" below |
+| Screenshots | ✅ 5 real screenshots in `public/screenshots/` (re-taken 2026-12-10 against the live deployment: leaderboard Tavern Lens 5.0/5, live testnet lookup, live gnoweb realm + Actions pages) |
+| Demo video | ✅ Re-recorded 2026-12-10 — `demo-video.mp4` (62 s, 1920×1080, H.264 + AAC, Helio male voice) + `narration.mp3`. All board shots are the live Onyx testnet — labelled on screen. See `DEMO_SCRIPT.md`. |
+| Testnet deployment | ✅ **Deployed 2026-12-10** — live at `https://onyx.testnets.gno.land/r/g1xkyxhq9z9mv3f2wsrkjqavmlz2cvm3dth3xf6r/tavernlens`, deploy tx `HRkRzo4x/vrFF9HChx+8MhvqJPU9o0LqHUHGHLzMF80=` (height 1758494, gas used 17,520,637). Board seeded: Tavern Lens registered (id 1) + 5★ review, txs `GH3GqX3DBpJtptROVbGP1UdhoDwJmJBK5H/Wu6YIKtI=` and `vmqxUxG588+puhYI9UU03c/Hbd/eC9Pzrx4bPsnalVo=`. |
 
 ## How it works
 
