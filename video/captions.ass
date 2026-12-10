@@ -1,0 +1,20 @@
+[Script Info]
+Title: Tavern Lens demo captions
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,DejaVu Sans,30,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,4,2,0,2,80,80,36,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:09.63,Cap,,0,0,0,,Gno.land has hundreds of realms, and no easy way\Nto tell which ones are worth trusting. Tavern Lens\Nis a community board that fixes that.
+Dialogue: 0,0:00:09.63,0:00:25.26,Cap,,0,0,0,,The board lives on chain. Anyone can register a realm,\Nand anyone can review it from one to five. This leaderboard\Nis read straight from the realm — here on our local devnet,\Nwhile the testnet deployment is still in progress.
+Dialogue: 0,0:00:25.26,0:00:32.97,Cap,,0,0,0,,You can also check any realm directly. Paste its path,\Nand Tavern Lens reads its live page from the Onyx testnet.
+Dialogue: 0,0:00:32.97,0:00:37.72,Cap,,0,0,0,,Here is a real quest board, with its open quests and rewards.
+Dialogue: 0,0:00:37.72,0:00:49.55,Cap,,0,0,0,,Writing to the board is just two on-chain calls.\NRegister a realm with a name and a category, then review it.\NOne review per address, so reviewing again updates your old one.
+Dialogue: 0,0:00:49.55,0:00:59.50,Cap,,0,0,0,,The realm is tested — seven unit tests, all passing —\Nand we verified the full flow on a local devnet:\Nregister, review, and the board updates.
+Dialogue: 0,0:00:59.50,0:01:04.18,Cap,,0,0,0,,Tavern Lens. Built for the Gnome Tavern Hackathon.\NLinks in the description.
