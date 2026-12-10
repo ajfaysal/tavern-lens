@@ -26,13 +26,13 @@ capture of the app in use (driver `web/scripts/demo-record.cjs`, raw
 | 3 | 0:25–0:38 | "Check any realm": type `gno.land/r/g100nmpspghe9ezlvq280pt026n2unzkxyeqeq0u/tavernboard`, click Check realm, live Render markdown appears | "You can also check any realm directly. Paste its path, and Tavern Lens reads its live page from the Onyx testnet. Here is a real quest board, with its open quests and rewards." |
 | 4 | 0:38–0:50 | gnoweb realm page (local devnet): Actions tab, RegisterRealm + ReviewRealm forms | "Writing to the board is just two on-chain calls. Register a realm with a name and a category, then review it. One review per address — reviewing again updates your old one." |
 | 5 | 0:50–1:00 | Terminal stills: `gno test -v .` — 7 tests passing; gnokey ReviewRealm transaction (TX `FL54vVFSwqreyspP6oxtt5jX/jcmy3gzmnOJXprkr1A=`) | "The realm is tested — seven unit tests, all passing — and we verified the full flow on a local devnet: register, review, and the board updates." |
-| 6 | 1:00–1:04 | End card: repo + realm links | "Tavern Lens. Built for the Gnome Tavern Hackathon. Links in the description." |
+| 6 | 1:00–1:04 | End card: repo + realm links | "Tavern Lens. A community board for Gno.land realms. Links in the description." |
 
 ## On-screen text to include
 
 - Testnet: Onyx (onyx-1) · faucet.gno.land
 - Realm: `gno.land/r/<deployer-address>/tavernlens` (fill in after deploy)
-- Repo: `github.com/ajfaysal/tavern-lens` (repo name to create; see README)
+- Repo: `github.com/ajfaysal/tavern-lens`
 - "Data: Gno.land Onyx testnet, live — never invented."
 
 ## What NOT to claim

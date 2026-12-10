@@ -1,6 +1,6 @@
 # 🍻 Tavern Lens — Gno Realm Due-Diligence Board
 
-**Gnome Tavern Hackathon (Gno.land, DoraHacks) — deadline 18 Dec 2026, 01:00 UTC**
+**A community due-diligence board for Gno.land realms, running on the Onyx testnet.**
 
 A community due-diligence board for Gno.land realms. Anyone can register a
 realm, anyone can review it 1–5, and the board shows the top-rated realms —
@@ -24,7 +24,6 @@ so you can see what the tavern thinks before you trust a realm with your GNOT.
 | Screenshots | ✅ 5 real screenshots in `public/screenshots/` (re-taken 2026-12-10: populated leaderboard, live testnet lookup, gnoweb realm + Actions pages) |
 | Demo video | ✅ Recorded 2026-12-10 — `demo-video.mp4` (64 s, 1920×1080, H.264 + AAC, Helio male voice) + `narration.mp3`. Board shots are local devnet, lookup is live Onyx testnet — labelled on screen. See `DEMO_SCRIPT.md`. |
 | Testnet deployment | ⏳ **Not deployed yet** — needs a funded Onyx testnet key (faucet) + ~35–50 GNOT; see "Deploy to testnet" below |
-| DoraHacks submission | ⏳ Not submitted — do not submit until the realm is deployed |
 
 ## How it works
 
@@ -126,19 +125,6 @@ proxy `python3 tools/rpc-proxy.py 127.0.0.1:26658` and use
 `gnodev` devnet already listens there). The faucet itself also needs a
 human: it requires solving an hCaptcha in the browser; a direct API call
 without a captcha token returns `invalid captcha request`.
-
-## Hackathon
-
-- **Event:** Gnome Tavern Hackathon, Gno.land — https://dorahacks.io/hackathon/gnome-tavern/detail
-- **Deadline:** 18 Dec 2026, 01:00 UTC · **Judging:** 18–21 Dec · **Winners + KYC:** 21–22 Dec · **Payout:** 23–24 Dec
-- **Prizes (paid in GNOT):** $10,000 upfront across 16 winners — 1st $2,000,
-  2nd $1,000, 14× $500 Builder Awards. A further $30,000 in retention prizes
-  is conditional (mainnet, monthly releases, users/transactions) — **not
-  counted on**.
-- **Judging:** Technical quality 40%, user appeal 20%, creativity 20%,
-  documentation/demo 20%. Submission only — no interview, no live call.
-- **Submission needs:** live testnet deployment link, public repo, README,
-  demo video.
 
 ## Author
 

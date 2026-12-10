@@ -48,7 +48,7 @@ export default function Home() {
     <main className="min-h-screen bg-[#0f0d0a] text-amber-50">
       <div className="mx-auto max-w-4xl px-4 py-10">
         <header>
-          <p className="text-sm font-semibold tracking-widest text-amber-400">GNOME TAVERN HACKATHON · GNO.LAND TESTNET</p>
+          <p className="text-sm font-semibold tracking-widest text-amber-400">GNO.LAND · ONYX TESTNET</p>
           <h1 className="mt-2 text-4xl font-bold">🍻 Tavern Lens</h1>
           <p className="mt-3 text-lg text-amber-100/80">
             A due-diligence board for Gno.land realms. Register a realm, review it 1–5, and see what the
@@ -163,7 +163,7 @@ gnokey maketx call --pkgpath "${registry?.realmPath || "gno.land/r/<your-address
         </section>
 
         <footer className="mt-10 text-xs text-amber-100/50">
-          Built for the Gnome Tavern Hackathon (DoraHacks, deadline 18 Dec 2026). Realm: TavernLens ·
+          Realm: TavernLens ·
           Author: MD Faysal Howlader (@0xFaysalAI) · GitHub: github.com/ajfaysal · Data: Gno.land Onyx
           testnet, live — never invented.
         </footer>
