@@ -21,9 +21,9 @@ so you can see what the tavern thinks before you trust a realm with your GNOT.
 |---|---|
 | Gno realm + tests | ✅ Done, 7/7 tests pass, `gno lint` clean, verified end-to-end on a local devnet (register + review transactions, Render page updated) |
 | Web app | ✅ Done, production build passes, 5 routes; health + lookup verified live against the Onyx testnet (see `docs/TEST_RESULTS.md`) |
-| Screenshots | ✅ 5 real screenshots in `public/screenshots/` (re-taken 2026-12-10 against the live deployment: leaderboard Tavern Lens 5.0/5, live testnet lookup, live gnoweb realm + Actions pages) |
-| Demo video | ✅ Re-recorded 2026-12-10 — `demo-video.mp4` (62 s, 1920×1080, H.264 + AAC, Helio male voice) + `narration.mp3`. All board shots are the live Onyx testnet — labelled on screen. See `DEMO_SCRIPT.md`. |
-| Testnet deployment | ✅ **Deployed 2026-12-10** — live at `https://onyx.testnets.gno.land/r/g1xkyxhq9z9mv3f2wsrkjqavmlz2cvm3dth3xf6r/tavernlens`, deploy tx `HRkRzo4x/vrFF9HChx+8MhvqJPU9o0LqHUHGHLzMF80=` (height 1758494, gas used 17,520,637). Board seeded: Tavern Lens registered (id 1) + 5★ review, txs `GH3GqX3DBpJtptROVbGP1UdhoDwJmJBK5H/Wu6YIKtI=` and `vmqxUxG588+puhYI9UU03c/Hbd/eC9Pzrx4bPsnalVo=`. |
+| Screenshots | ✅ 5 screenshots in `public/screenshots/` taken against the live deployment (leaderboard, realm lookup, gnoweb realm + Actions pages, commands) |
+| Demo video | ✅ `demo-video.mp4` (62 s, 1920×1080) + `narration.mp3` — see `DEMO_SCRIPT.md` |
+| Testnet deployment | ✅ Live at `https://onyx.testnets.gno.land/r/g1xkyxhq9z9mv3f2wsrkjqavmlz2cvm3dth3xf6r/tavernlens`, deploy tx `HRkRzo4x/vrFF9HChx+8MhvqJPU9o0LqHUHGHLzMF80=` (height 1758494, gas used 17,520,637). Board seeded: Tavern Lens registered (id 1) + 5★ review, txs `GH3GqX3DBpJtptROVbGP1UdhoDwJmJBK5H/Wu6YIKtI=` and `vmqxUxG588+puhYI9UU03c/Hbd/eC9Pzrx4bPsnalVo=`. |
 
 ## How it works
 
@@ -110,24 +110,23 @@ gnokey maketx addpkg \
 # 5. Set NEXT_PUBLIC_TAVERNLENS_PATH to that path and rebuild the web app.
 ```
 
-**Known testnet quirk (seen 2026-12-10):** the Onyx RPC was reachable and
-fast for hours, then unreachable for a stretch (`curl` returned nothing).
-The web app reports that honestly instead of inventing data. If the RPC is
+**Known testnet quirk:** the Onyx RPC can be unreachable for stretches
+(`curl` returns nothing) even while the web endpoint stays up. The web
+app reports that honestly instead of inventing data. If the RPC is
 down, retry — the realm and the app do not depend on it being up to build.
 
-**VM quirk — gnokey cannot reach the Onyx RPC directly (seen 2026-12-10):**
-`gnokey query` / `maketx` against `https://rpc.onyx.testnets.gno.land:443`
-fail with `tls: first record does not look like a TLS handshake`, because
-gnokey v1.8.0's RPC client dials raw TCP and ignores `HTTPS_PROXY`, and
-this VM has no direct internet egress. Workaround: run the local reverse
-proxy `python3 tools/rpc-proxy.py 127.0.0.1:26658` and use
-`-remote 127.0.0.1:26658` instead (do not use 26657 — a leftover local
-`gnodev` devnet already listens there). The faucet itself also needs a
-human: it requires solving an hCaptcha in the browser; a direct API call
-without a captcha token returns `invalid captcha request`.
+**gnokey behind an HTTP proxy:** `gnokey query` / `maketx` against
+`https://rpc.onyx.testnets.gno.land:443` can fail with
+`tls: first record does not look like a TLS handshake`, because gnokey
+v1.8.0's RPC client dials raw TCP and ignores `HTTPS_PROXY`. On a
+network where direct egress is blocked, run the local reverse proxy
+`python3 tools/rpc-proxy.py 127.0.0.1:26658` and use
+`-remote 127.0.0.1:26658` instead. The faucet also requires solving an
+hCaptcha in the browser; a direct API call without a captcha token
+returns `invalid captcha request`.
 
 ## Author
 
-MD Faysal Howlader — GitHub [@ajfaysal](https://github.com/ajfaysal) ·
+DevFaysal — GitHub [@ajfaysal](https://github.com/ajfaysal) ·
 X [@0xFaysalAI](https://x.com/0xFaysalAI) · Superteam
 [DevFaysal](https://superteam.fun/earn/t/DevFaysal)
